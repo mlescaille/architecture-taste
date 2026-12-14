@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "mlescaille-architecture-taste",
+  "version": "0.1.0",
+  "description": "Agent skill for distilling architectural taste, proven patterns (when to use and when to skip them), and taste-check reviews from real codebases.",
+  "owner": {
+    "name": "Mari Lescaille",
+    "url": "https://github.com/mlescaille"
+  },
+  "plugins": [
+    {
+      "name": "architecture-taste",
+      "source": "./",
+      "description": "Learn architectural taste from one or more codebases into a portable ARCHITECTURE_TASTE.md spec, compact multi-agent rules, pattern library, and 7-lens PR review rubric.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Mari Lescaille",
+        "url": "https://www.mlescaille.com"
+      },
+      "license": "MIT",
+      "keywords": [
+        "architecture",
+        "software-design",
+        "taste",
+        "code-review",
+        "patterns"
+      ],
+      "category": "development",
+      "skills": "skills/",
+      "strict": true
+    }
+  ]
+}
