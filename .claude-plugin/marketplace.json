@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "mlescaille-architecture-taste",
   "version": "0.1.0",
-  "description": "Agent skill for distilling architectural taste, proven patterns with Anti-Fits, and taste-check reviews from real codebases.",
+  "description": "Agent skill for distilling architectural taste, proven patterns (when to use and when to skip them), and taste-check reviews from real codebases.",
   "owner": {
     "name": "Mari Lescaille",
     "url": "https://github.com/mlescaille"

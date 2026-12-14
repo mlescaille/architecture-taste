@@ -43,12 +43,12 @@ Tanis is a cell-based federated AML knowledge graph built to prove two engineeri
 
 ---
 
-## 3. Complexity Budget & System Shape
+## 3. Complexity Budget & System Layout
 
 - **Where complexity belongs (dense core)**: `apps/edge-api/src/region-cell-do.ts` (synchronous SQLite transactions, `entity_refs` ref-counting, 4-bit CBF maintenance, live `genN -> genN+1` evacuation) and `apps/edge-api/src/directory-do.ts` (monotonic `(generation, filterEpoch)` fencing and KV Alarm write-coalescing).
 - **Where code must stay flat and boring (thin edges)**: Pure domain helpers (`bloom.ts`, `ontology.ts`), HTTP request parsing in `index.ts`, API client wrappers in `apps/web/src/api.ts`, and standalone Python scripts in `tools/kg-sim/`.
 - **Workspace layout**: Four isolated packages with clear boundaries: `apps/edge-api` (Workers + DO runtime), `apps/web` (React + Vite + Oxigraph WASM workbench), `ontology/` (canonical W3C Turtle schema), and `tools/kg-sim` (Python + `pyoxigraph` seeder, ground-truth oracle, and production benchmark).
-- **Change shape**: A new edge capability typically touches `types.ts`, one domain module (`ontology.ts` or `bloom.ts`), the owning DO or `index.ts`, and its test in `test/bloom-and-ontology.test.ts`.
+- **Typical change scope**: A new edge capability typically touches `types.ts`, one domain module (`ontology.ts` or `bloom.ts`), the owning DO or `index.ts`, and its test in `test/bloom-and-ontology.test.ts`.
 
 ### Proven Patterns in Use
 

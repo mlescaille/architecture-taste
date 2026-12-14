@@ -38,12 +38,12 @@ last_updated: <YYYY-MM-DD>
 
 ---
 
-## 3. Complexity Budget & System Shape
+## 3. Complexity Budget & System Layout
 
 - **Where complexity belongs (dense core)**: `<modules/paths>` (<why density/rigor is concentrated here>)
 - **Where code must stay flat and boring (thin edges)**: `<modules/paths>` (<expected simplicity, line/depth norms>)
 - **Feature layout**: <e.g., Vertical feature slices in `src/features/<name>/` vs. horizontal layers; how a new feature should be organized>
-- **Change shape**: <Typical blast radius and file-touch pattern for a well-scoped feature>
+- **Typical change scope**: <Typical blast radius and file-touch pattern for a well-scoped feature>
 
 ### Proven Patterns in Use
 <!-- Map recognized good-software patterns (see references/good-software-patterns.md) to exact paths/symbols in this repo, including what invariant or trap they guard against. -->

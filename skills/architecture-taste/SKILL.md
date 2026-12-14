@@ -6,8 +6,8 @@ description: >-
   rule) so coding agents make decisions aligned with the codebase's real
   trade-offs, boundaries, and restraint. Includes a curated library of
   proven good-software patterns (with real-world and open-source reference
-  usages, sweet spots, and anti-fits), interactive calibration (separating
-  intentional taste from legacy debt), and taste-check reviews of PRs, diffs,
+  usages, when to use them, and when to skip them), interactive calibration
+  (separating intentional taste from legacy debt), and taste-check reviews of PRs, diffs,
   or designs. Use when the user asks to extract architectural taste, identify
   or apply proven software architecture patterns, synthesize shared taste
   across reference repos, or review code/designs against an architecture taste
@@ -37,7 +37,7 @@ Choose the mode that matches the user's request (modes can be chained):
 | **2. Synthesize (Multi-Repo)** | Study 2+ reference repos/systems to extract shared portable taste | [multi-repo-synthesis.md](./references/multi-repo-synthesis.md) |
 | **3. Calibrate (Interactive)** | Interview the author to separate deliberate taste from legacy debt and resolve tensions | [calibration-interview.md](./references/calibration-interview.md) |
 | **4. Taste-Check (Review)** | Audit a diff, PR, RFC, or implementation plan against an existing `ARCHITECTURE_TASTE.md` | [taste-review-rubric.md](./references/taste-review-rubric.md) |
-| **5. Pattern-Fit / Catalog** | Identify where proven good-software patterns are used in a repo, recommend patterns for a new design (checking Sweet Spot vs. Anti-Fit), or capture a newly discovered pattern into the library | [good-software-patterns.md](./references/good-software-patterns.md) |
+| **5. Pattern-Fit / Catalog** | Identify where proven good-software patterns are used in a repo, recommend patterns for a new design (checking when to use vs. when to skip each), or capture a newly discovered pattern into the library | [good-software-patterns.md](./references/good-software-patterns.md) |
 
 ---
 
@@ -102,7 +102,7 @@ When asked to review a diff, PR, branch, RFC, or design plan against an architec
 1. Locate and read the project's `ARCHITECTURE_TASTE.md` (if none exists yet, offer to run a quick Mode 1 extraction first).
 2. Read [taste-review-rubric.md](./references/taste-review-rubric.md).
 3. Inspect the target diff, files, or design proposal alongside the nearest **Golden Exemplar** in `ARCHITECTURE_TASTE.md`.
-4. Score against the 7 rubric lenses (Even-Overs, Boundary Integrity, Complexity Budget, Abstraction Threshold, Anti-Taste / LLM Slop, Pattern Fit & Anti-Fit, Exemplar Fidelity) and report findings with concrete, exemplar-backed rewrites.
+4. Score against the 7 rubric lenses (Trade-offs, Boundary Integrity, Complexity Budget, Abstraction Threshold, Anti-Taste / LLM Slop, Pattern Fit & When to Skip, Exemplar Fidelity) and report findings with concrete, exemplar-backed rewrites.
 
 ---
 
@@ -110,8 +110,8 @@ When asked to review a diff, PR, branch, RFC, or design plan against an architec
 
 Use [good-software-patterns.md](./references/good-software-patterns.md) when the user wants to:
 1. **Map patterns in an existing codebase**: Scan the codebase against the Pattern Recognition Mapping Table, point out the exact files/symbols where each pattern is used, call out partial implementations or unguarded traps, and note which patterns deliberately do *not* apply.
-2. **Design a new system or refactor**: Match the user's constraints against each pattern's **Sweet Spot** and **Anti-Fit (Stop Sign)**, recommending only patterns that clearly pay for their complexity and citing real-world and open-source reference implementations so the agent can study working code.
-3. **Capture a new pattern**: When a project reveals a reusable pattern that produces strong software, append a new card to [good-software-patterns.md](./references/good-software-patterns.md) using the card format at the bottom of that file (Core Tension, Shape, Where It Is Used, Sweet Spot, Anti-Fit, Hard-Won Fixes).
+2. **Design a new system or refactor**: Match the user's constraints against each pattern's **When to Use It** and **When to Skip It** criteria, recommending only patterns that clearly pay for their complexity and citing real-world and open-source reference implementations so the agent can study working code.
+3. **Capture a new pattern**: When a project reveals a reusable pattern that produces strong software, append a new card to [good-software-patterns.md](./references/good-software-patterns.md) using the card format at the bottom of that file (Core Tension, How It Works, Where It Is Used, When to Use It, When to Skip It, Hard-Won Fixes).
 
 ---
 

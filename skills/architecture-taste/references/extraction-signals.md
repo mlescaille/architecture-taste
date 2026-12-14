@@ -23,7 +23,7 @@ Look for recurring decisions where two respectable engineering philosophies coll
 
 ---
 
-### 2. Complexity Budget & System Shape
+### 2. Complexity Budget & System Layout
 Every well-crafted system deliberately concentrates complexity in a few places so the rest stays effortless.
 - **Inspect file-size distribution** from `arch_recon.py`:
   - A few dense kernel files (500–1500 lines) + dozens of tiny leaf files (<150 lines) → *"Dense core, thin edges"* taste.

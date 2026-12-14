@@ -24,7 +24,7 @@ A taste review is NOT a linter pass or syntax nitpick. It checks whether a chang
 | **3. Complexity Budget** | Does this add complexity where the system expects thin/flat code, or leak domain invariants out of the core? |
 | **4. Abstraction Threshold** | Did the author introduce a premature class, wrapper, interface, config flag, or helper with only 1 to 2 callers, or fail to extract a clear seam that has crossed the threshold? |
 | **5. Anti-Taste & LLM Slop Check** | Does this commit exhibit any listed anti-patterns (e.g., `Manager`/`ServiceImpl` layers, barrel re-exports, mock-heavy tests, swallowed errors, unnecessary new dependencies)? |
-| **6. Pattern Fit & Anti-Fit** | If the change applies a pattern from [good-software-patterns.md](./good-software-patterns.md), is it in the pattern's **Sweet Spot** (and guarding its known traps), or cargo-culted into an **Anti-Fit** zone? Conversely, is it reinventing a brittle ad-hoc solution where a proven pattern clearly fits? |
+| **6. Pattern Fit & When to Skip** | If the change applies a pattern from [good-software-patterns.md](./good-software-patterns.md), does it match **When to Use It** (and guard its known traps), or fall into **When to Skip It**? Conversely, is it reinventing a brittle ad-hoc solution where a proven pattern clearly fits? |
 | **7. Exemplar Fidelity** | Compared to the nearest Golden Exemplar, would a senior maintainer immediately recognize this as native to the codebase, or does it feel "bolted on" from another paradigm? |
 
 ---

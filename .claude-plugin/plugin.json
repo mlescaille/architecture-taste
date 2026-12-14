@@ -1,7 +1,7 @@
 {
   "name": "architecture-taste",
   "version": "0.1.0",
-  "description": "Learn architectural taste from existing codebases and distill it into a portable ARCHITECTURE_TASTE.md spec, compact multi-agent rules, proven pattern mappings with Anti-Fits, and 7-lens taste-check reviews.",
+  "description": "Learn architectural taste from existing codebases and distill it into a portable ARCHITECTURE_TASTE.md spec, compact multi-agent rules, proven pattern mappings (with when to use and when to skip them), and 7-lens taste-check reviews.",
   "author": {
     "name": "Mari Lescaille",
     "url": "https://www.mlescaille.com"

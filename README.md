@@ -9,7 +9,7 @@ Most architecture docs fail coding agents because they read like folder inventor
 - **Trade-offs (`X` even over `Y`)** that pass the **Opposite Test** (a competent engineer elsewhere could defend the opposite choice).
 - **Complexity budgets** (where density belongs and where code stays flat).
 - **Boundaries, error models, abstraction thresholds, and dependency bars** anchored in real files and git refactors.
-- **Proven good-software patterns in use**, mapped to exact paths and guarded traps, alongside explicit **Anti-Fit** stop signs.
+- **Proven good-software patterns in use**, mapped to exact paths and guarded traps, alongside clear **when to skip it** boundaries.
 - **Golden Exemplars vs. Legacy Quarantine**, telling agents which files to imitate and which legacy files to leave alone.
 - **Anti-Taste guardrails** tailored to block default LLM habits that clash with the repo.
 
@@ -70,7 +70,7 @@ Requires **Python 3.10+** (standard library only) for `scripts/arch_recon.py`.
 | **2. Synthesize (Multi-Repo)** | Compare 2+ admired repos to separate invariant portable taste from domain-scoped choices, stack idioms, and productive tensions | *"Synthesize shared architectural taste across `~/code/repo-a` and `~/code/repo-b` for my new service."* |
 | **3. Calibrate (Interactive)** | Ask 3 to 6 codebase-grounded questions before finalizing so accidental legacy debt never gets codified as law | *(Runs automatically during Modes 1 and 2 unless you request an autonomous pass.)* |
 | **4. Taste-Check (Review)** | Audit a git diff, PR, RFC, or plan against `ARCHITECTURE_TASTE.md` and the nearest Golden Exemplar across 7 lenses (`ALIGNED`, `DRIFT`, `VIOLATION`) | *"Run an `architecture-taste` check on my current git diff."* |
-| **5. Pattern-Fit / Catalog** | Map proven good-software patterns in a repo, check Sweet Spot vs. Anti-Fit for a new design, or append newly discovered patterns | *"Which patterns from `architecture-taste` fit this design, and where do they break down?"* |
+| **5. Pattern-Fit / Catalog** | Map proven good-software patterns in a repo, check when to use vs. when to skip a pattern for a new design, or append newly discovered patterns | *"Which patterns from `architecture-taste` fit this design, and when should I skip them?"* |
 
 ## Emitted Rule Targets (Multi-Agent)
 
@@ -105,7 +105,7 @@ architecture-taste/
 │   │   ├── multi-repo-synthesis.md           # Cross-repo comparison protocol
 │   │   ├── calibration-interview.md          # Short author calibration flow
 │   │   ├── taste-review-rubric.md            # 7-lens review rubric with exemplar rewrites
-│   │   └── good-software-patterns.md         # Curated pattern catalog (Sweet Spot, Anti-Fit, usages)
+│   │   └── good-software-patterns.md         # Curated pattern catalog (usages, when to use/skip)
 │   └── resources/
 │       ├── ARCHITECTURE_TASTE.template.md    # Portable spec template
 │       └── agent-rule.template.md            # Compact (< 3 KB) multi-agent rule template
