@@ -120,8 +120,13 @@ TEST_FILE_RE = re.compile(
 )
 
 
+MAX_SOURCE_FILE_BYTES = 2 * 1024 * 1024
+
+
 def count_lines(path: Path) -> int:
     try:
+        if path.is_symlink() or path.stat().st_size > MAX_SOURCE_FILE_BYTES:
+            return 0
         with path.open("rb") as f:
             data = f.read()
         if b"\x00" in data[:4096]:
@@ -150,10 +155,14 @@ def run_git(repo: Path, args: list[str], timeout: int = 15) -> str | None:
 def inspect_package_json(path: Path) -> dict[str, Any] | None:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
         return None
-    deps = sorted((data.get("dependencies") or {}).keys())
-    dev_deps = sorted((data.get("devDependencies") or {}).keys())
+    if not isinstance(data, dict):
+        return None
+    raw_deps = data.get("dependencies")
+    raw_dev_deps = data.get("devDependencies")
+    deps = sorted(raw_deps.keys()) if isinstance(raw_deps, dict) else []
+    dev_deps = sorted(raw_dev_deps.keys()) if isinstance(raw_dev_deps, dict) else []
     return {
         "name": data.get("name"),
         "type": data.get("type"),
@@ -167,8 +176,10 @@ def inspect_package_json(path: Path) -> dict[str, Any] | None:
 
 def analyze_repo(repo_path: Path, max_commits: int) -> dict[str, Any]:
     repo = repo_path.resolve()
-    if not repo.is_dir():
+    if not repo.exists():
         return {"path": str(repo), "error": "Directory does not exist"}
+    if not repo.is_dir():
+        return {"path": str(repo), "error": "Path is not a directory"}
 
     manifests: list[str] = []
     docs: list[str] = []
@@ -287,10 +298,20 @@ def analyze_git(repo: Path, max_commits: int) -> dict[str, Any] | None:
         return None
 
     total_commits_raw = run_git(repo, ["rev-list", "--count", "HEAD"])
-    total_commits = int(total_commits_raw.strip()) if total_commits_raw and total_commits_raw.strip().isdigit() else None
+    total_commits = int(total_commits_raw.strip()) if total_commits_raw and total_commits_raw.strip().isdigit() else 0
+    if total_commits == 0:
+        return {
+            "total_commits": 0,
+            "date_range": None,
+            "top_churn_files": [],
+            "taste_revealing_commits": [],
+            "net_deletion_commits": [],
+            "recent_change_shapes": [],
+        }
 
     first_date = (run_git(repo, ["log", "--reverse", "--format=%cs", "-n", "1"]) or "").strip()
     latest_date = (run_git(repo, ["log", "--format=%cs", "-n", "1"]) or "").strip()
+    date_range = f"{first_date}..{latest_date}" if first_date and latest_date else None
 
     log_raw = run_git(
         repo,
@@ -304,7 +325,7 @@ def analyze_git(repo: Path, max_commits: int) -> dict[str, Any] | None:
         timeout=25,
     )
     if not log_raw:
-        return {"total_commits": total_commits, "date_range": f"{first_date}..{latest_date}"}
+        return {"total_commits": total_commits, "date_range": date_range}
 
     churn: Counter[str] = Counter()
     taste_commits: list[dict[str, Any]] = []
@@ -463,7 +484,7 @@ def render_markdown(reports: list[dict[str, Any]]) -> str:
                 for c in g["recent_change_shapes"]:
                     dirs_str = ", ".join(c["top_dirs"])
                     out.append(
-                        f"- `{c['hash']}` ({c['date']}) {c['subject']} — "
+                        f"- `{c['hash']}` ({c['date']}) {c['subject']}: "
                         f"{c['files_changed']} files across [{dirs_str}]"
                     )
             out.append("")
@@ -493,6 +514,8 @@ def main() -> int:
         help="Emit raw JSON instead of Markdown.",
     )
     args = parser.parse_args()
+    if args.max_commits < 1:
+        parser.error("--max-commits must be at least 1")
 
     reports = [analyze_repo(Path(p), args.max_commits) for p in args.repo]
     if args.as_json:
