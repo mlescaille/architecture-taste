@@ -122,6 +122,53 @@ class ArchReconTests(unittest.TestCase):
             self.assertIn("# Recon: `ok`", proc.stdout)
             self.assertIn("Directory does not exist", proc.stdout)
 
+    def test_edge_cases_empty_dir_bad_package_binary_and_broken_symlink(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "edge-repo"
+            root.mkdir()
+            # Non-object package.json and binary file disguised with .py extension
+            (root / "package.json").write_text('["not-an-object"]', encoding="utf-8")
+            (root / "binary.py").write_bytes(b"\x00\x01\x02binary-data\n")
+            (root / "broken.ts").symlink_to(root / "missing-target.ts")
+
+            proc = _run_cmd([sys.executable, str(SCRIPT_PATH), "--repo", str(root), "--json"])
+            r = json.loads(proc.stdout)[0]
+            self.assertEqual(r["size_profile"], {})
+            self.assertEqual(r["package_json"], {})
+            self.assertIsNone(r["git"])
+
+    def test_unborn_git_repo_and_file_path_and_invalid_max_commits(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "unborn"
+            root.mkdir()
+            _run_cmd(["git", "init", "-b", "main"], cwd=root)
+            sample_file = Path(tmp) / "plain.txt"
+            sample_file.write_text("hello\n", encoding="utf-8")
+
+            proc = _run_cmd(
+                [
+                    sys.executable,
+                    str(SCRIPT_PATH),
+                    "--repo",
+                    str(root),
+                    "--repo",
+                    str(sample_file),
+                    "--json",
+                ]
+            )
+            reports = json.loads(proc.stdout)
+            self.assertEqual(reports[0]["git"]["total_commits"], 0)
+            self.assertIsNone(reports[0]["git"]["date_range"])
+            self.assertEqual(reports[1]["error"], "Path is not a directory")
+
+            bad = subprocess.run(
+                [sys.executable, str(SCRIPT_PATH), "--repo", str(root), "--max-commits", "0"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertNotEqual(bad.returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()
